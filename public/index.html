@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Freelance Hub</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #fff;
+      --tx: #1b1f2a;
+      --mu: #667085;
+      --bd: #e3e6ee;
+      --ac: #4f46e5;
+      --ok: #15803d;
+      --wa: #b45309;
+      --er: #b91c1c;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #12141b;
+        --card: #1b1e28;
+        --tx: #e8eaf2;
+        --mu: #98a2b3;
+        --bd: #2c3040;
+        --ac: #8b85ff;
+        --ok: #4ade80;
+        --wa: #fbbf24;
+        --er: #f87171;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #12141b;
+      --card: #1b1e28;
+      --tx: #e8eaf2;
+      --mu: #98a2b3;
+      --bd: #2c3040;
+      --ac: #8b85ff;
+      --ok: #4ade80;
+      --wa: #fbbf24;
+      --er: #f87171;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+    }
+
+    nav button {
+      background: none;
+      border: 1px solid var(--bd);
+      color: var(--tx);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    nav button.on {
+      background: var(--ac);
+      color: #fff;
+      border-color: var(--ac);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 8px 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mu {
+      color: var(--mu);
+      font-size: 13px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--tx);
+      font: inherit;
+      margin: 4px 0 8px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--mu);
+    }
+
+    .btn {
+      background: var(--ac);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .btn.alt {
+      background: none;
+      color: var(--ac);
+      border: 1px solid var(--ac);
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--bd);
+      color: var(--mu);
+    }
+
+    .Open,
+    .Pending,
+    .Submitted {
+      color: var(--wa);
+    }
+
+    .Completed,
+    .Paid,
+    .Accepted {
+      color: var(--ok);
+    }
+
+    .Rejected {
+      color: var(--er);
+    }
+
+    .Progress {
+      color: var(--ac);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 22px;
+    }
+
+    .bar {
+      height: 10px;
+      background: var(--ac);
+      border-radius: 5px;
+      min-width: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    td,
+    th {
+      text-align: left;
+      padding: 6px;
+      border-bottom: 1px solid var(--bd);
+    }
+
+    .scroll {
+      overflow-x: auto;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--tx);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 8px;
+      display: none;
+      max-width: 90%;
+    }
+
+    .sub {
+      border-top: 1px solid var(--bd);
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Freelance Hub</h1>
+    <div class="row" style="gap: 8px">
+      <label for="who" style="margin: 0">Signed in as</label>
+      <select id="who" style="width: auto; margin: 0" onchange="login(this.value)"></select>
+    </div>
+  </header>
+
+  <nav id="nav"></nav>
+  <main id="app"></main>
+  <div id="toast" role="status"></div>
+
+  <script>
+    const KEY = "aihub-v1";
+    const API = "../php/api.php";
+
+    const seed = () => ({
+      users: [
+        { id: "c1", name: "Nimal Corp", role: "client", bio: "Logistics company exploring AI." },
+        { id: "c2", name: "Lanka Retail", role: "client", bio: "Retail chain with 40 stores." },
+        { id: "f1", name: "Ayesha Perera", role: "freelancer", bio: "Computer vision engineer.", skills: ["Computer Vision", "Machine Learning"] },
+        { id: "f2", name: "Ruwan Silva", role: "freelancer", bio: "NLP and forecasting specialist.", skills: ["NLP", "Machine Learning"] },
+        { id: "a1", name: "Admin Staff", role: "admin", bio: "" },
+        { id: "m1", name: "Manager", role: "manager", bio: "" }
+      ],
+      skills: ["NLP", "Computer Vision", "Machine Learning", "Data Analysis", "Chatbots"],
+      projects: [
+        { id: 1, clientId: "c1", title: "Customer support chatbot", desc: "Chatbot that answers shipment queries.", skill: "NLP", budget: 1200, status: "Open", freelancerId: null },
+        { id: 2, clientId: "c2", title: "Product image classifier", desc: "Classify shelf photos by product category.", skill: "Computer Vision", budget: 900, status: "In Progress", freelancerId: "f1" },
+        { id: 3, clientId: "c1", title: "Sales forecasting model", desc: "Monthly demand forecast per depot.", skill: "Machine Learning", budget: 700, status: "Completed", freelancerId: "f2" }
+      ],
+      proposals: [
+        { id: 1, projectId: 1, freelancerId: "f2", bid: 1100, msg: "I have built three support bots before.", status: "Pending" },
+        { id: 2, projectId: 2, freelancerId: "f1", bid: 850, msg: "Happy to start this week.", status: "Accepted" },
+        { id: 3, projectId: 3, freelancerId: "f2", bid: 700, msg: "Forecasting is my specialty.", status: "Accepted" }
+      ],
+      payments: [
+        { id: 1, projectId: 2, amount: 850, status: "Pending" },
+        { id: 2, projectId: 3, amount: 700, status: "Paid" }
+      ],
+      reviews: [
+        { id: 1, projectId: 3, rating: 5, text: "Accurate and delivered early." }
+      ]
+    });
+
+    let db;
+    let uid = "11";
+    let view = "";
+
+    try {
+      db = JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {}
+
+    if (!db || !db.users) {
+      db = seed();
+    }
+
+    try {
+      uid = localStorage.getItem(KEY + "-u") || "11";
+    } catch (e) {}
+
+    if (!db.users.find(u => String(u.id) === String(uid))) {
+      uid = db.users[0] ? db.users[0].id : "c1";
+    }
+
+    const save = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(db));
+        localStorage.setItem(KEY + "-u", uid);
+      } catch (e) {}
+    };
+
+    const normStatus = s => {
+      const map = {
+        open: "Open",
+        in_progress: "In Progress",
+        completed: "Completed",
+        pending: "Pending",
+        submitted: "Submitted",
+        accepted: "Accepted",
+        rejected: "Rejected",
+        paid: "Paid"
+      };
+      return map[String(s || "").toLowerCase()] || s;
+    };
+
+    async function postApi(payload) {
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (e) {
+        return { ok: false };
+      }
+    }
+
+    async function loadDb(showNotice) {
+      try {
+        const res = await fetch(`${API}?action=state`);
+        const data = await res.json();
+        if (!data || !data.ok || !Array.isArray(data.users) || !data.users.length) return;
+
+        db.users = data.users;
+        if (Array.isArray(data.skills) && data.skills.length) db.skills = data.skills;
+        if (Array.isArray(data.projects)) db.projects = data.projects.map(p => ({ ...p, status: normStatus(p.status) }));
+        if (Array.isArray(data.proposals)) db.proposals = data.proposals.map(pr => ({ ...pr, status: normStatus(pr.status) }));
+        if (Array.isArray(data.payments)) db.payments = data.payments.map(py => ({ ...py, status: normStatus(py.status) }));
+        if (Array.isArray(data.reviews)) db.reviews = data.reviews;
+
+        if (!db.users.find(u => String(u.id) === String(uid))) {
+          uid = db.users[0].id;
+        }
+        save();
+        render();
+        if (showNotice) toast("Synced with MySQL.");
+      } catch (e) {}
+    }
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const me = () => db.users.find(u => String(u.id) === String(uid)) || db.users[0];
+    const nm = id => (db.users.find(u => String(u.id) === String(id)) || { name: "—" }).name;
+    const nid = () => Date.now() + Math.floor(Math.random() * 1000);
+    const cls = s => String(s).replace(/\s+/g, "").replace("InProgress", "Progress");
+    const money = n => "LKR " + Number(n || 0).toLocaleString();
+
+    function toast(m, bad) {
+      const t = $("#toast");
+      t.textContent = m;
+      t.style.background = bad ? "var(--er)" : "var(--tx)";
+      t.style.color = bad ? "#fff" : "var(--bg)";
+      t.style.display = "block";
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => {
+        t.style.display = "none";
+      }, 2800);
+    }
+
+    const TABS = {
+      freelancer: [["browse", "Browse projects"], ["work", "My work"], ["profile", "Profile"]],
+      client: [["mine", "My projects"], ["post", "Post project"], ["profile", "Profile"]],
+      admin: [["admin", "Users &amp; skills"], ["reports", "Reports"]],
+      manager: [["reports", "Reports"]]
+    };
+
+    function login(id) {
+      uid = id;
+      view = TABS[me().role][0][0];
+      save();
+      render();
+    }
+
+    function go(v) {
+      view = v;
+      render();
+    }
+
+    function render() {
+      $("#who").innerHTML = db.users
+        .map(u => `<option value="${u.id}" ${String(u.id) === String(uid) ? "selected" : ""}>${esc(u.name)} (${u.role})</option>`)
+        .join("");
+
+      const tabs = TABS[me().role];
+      if (!tabs.some(t => t[0] === view)) {
+        view = tabs[0][0];
+      }
+
+      $("#nav").innerHTML = tabs
+        .map(t => `<button class="${t[0] === view ? "on" : ""}" onclick="go('${t[0]}')">${t[1]}</button>`)
+        .join("");
+
+      $("#app").innerHTML = ({ browse, work, profile, mine, post, admin, reports })[view]();
+    }
+
+    const badge = s => `<span class="${cls(s)}"><b>${s}</b></span>`;
+
+    const avg = fid => {
+      const r = db.reviews.filter(r => String((db.projects.find(p => String(p.id) === String(r.projectId)) || {}).freelancerId) === String(fid));
+      return r.length ? (r.reduce((a, b) => a + Number(b.rating), 0) / r.length) : null;
+    };
+
+    const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+
+    function browse() {
+      const open = db.projects.filter(p => p.status === "Open");
+      return `<h2>Open AI projects</h2>` + (open.map(p => {
+        const pr = db.proposals.find(x => String(x.projectId) === String(p.id) && String(x.freelancerId) === String(uid));
+        return `
+          <div class="card">
+            <div class="row"><h3>${esc(p.title)}</h3><span class="tag">${esc(p.skill)}</span></div>
+            <p>${esc(p.desc)}</p>
+            <div class="mu">Client: ${esc(nm(p.clientId))} · Budget ${money(p.budget)}</div>
+            ${pr
+              ? `<div class="sub">Your proposal (${money(pr.bid)}): ${badge(pr.status)}</div>`
+              : `
+                <div class="sub">
+                  <label>Your bid ($)</label>
+                  <input id="bid${p.id}" type="number" min="1">
+                  <label>Cover message</label>
+                  <textarea id="msg${p.id}" rows="2"></textarea>
+                  <button class="btn" onclick="propose(${p.id})">Submit proposal</button>
+                </div>
+              `
+            }
+          </div>
+        `;
+      }).join("") || `<p class="mu">No open projects right now.</p>`);
+    }
+
+    async function propose(pid) {
+      const bid = parseFloat($("#bid" + pid).value);
+      const msg = $("#msg" + pid).value.trim();
+      const p = db.projects.find(x => String(x.id) === String(pid));
+
+      if (!p || p.status !== "Open") return toast("This project is no longer open.", 1);
+      if (db.proposals.some(x => String(x.projectId) === String(pid) && String(x.freelancerId) === String(uid))) return toast("You already submitted a proposal.", 1);
+      if (!(bid > 0)) return toast("Enter a bid greater than zero.", 1);
+      if (msg.length < 10) return toast("Cover message needs at least 10 characters.", 1);
+
+      const r = await postApi({ action: "submit_proposal", projectId: pid, freelancerId: uid, bid, msg });
+      if (r.ok) {
+        toast("Proposal saved to MySQL.");
+        await loadDb();
+        return;
+      }
+      db.proposals.push({ id: nid(), projectId: pid, freelancerId: uid, bid, msg, status: "Submitted" });
+      save();
+      toast("Proposal submitted.");
+      render();
+    }
+
+    function work() {
+      const mine = db.proposals.filter(x => String(x.freelancerId) === String(uid));
+      return `<h2>My proposals &amp; assignments</h2>` + (mine.map(x => {
+        const p = db.projects.find(p => String(p.id) === String(x.projectId)) || { title: "Project", status: "Open" };
+        const pay = db.payments.find(y => String(y.projectId) === String(p.id));
+        const rv = db.reviews.find(r => String(r.projectId) === String(p.id));
+
+        return `
+          <div class="card">
+            <div class="row"><h3>${esc(p.title)}</h3>${badge(x.status)}</div>
+            <div class="mu">Bid ${money(x.bid)} · Project status: ${badge(p.status)}</div>
+            ${x.status === "Accepted"
+              ? `
+                <div class="sub">
+                  Payment: ${pay ? badge(pay.status) + " " + money(pay.amount) : "—"}
+                  ${rv ? ` · Review: <b>${stars(rv.rating)}</b> “${esc(rv.text)}”` : ""}
+                </div>
+              `
+              : ""
+            }
+          </div>
+        `;
+      }).join("") || `<p class="mu">You haven’t submitted any proposals yet.</p>`);
+    }
+
+    function profile() {
+      const u = me();
+      const f = u.role === "freelancer";
+      const a = f ? avg(u.id) : null;
+
+      return `
+        <h2>Profile</h2>
+        <div class="card">
+          <label>Name</label>
+          <input id="pn" value="${esc(u.name)}">
+          <label>About</label>
+          <textarea id="pb" rows="3">${esc(u.bio || "")}</textarea>
+          ${f
+            ? `
+              <label>AI skills</label>
+              <div>
+                ${db.skills.map(s => `
+                  <label style="margin-right: 12px">
+                    <input type="checkbox" class="sk" value="${esc(s)}" style="width: auto; margin: 0 4px 0 0" ${(u.skills || []).includes(s) ? "checked" : ""}>
+                    ${esc(s)}
+                  </label>
+                `).join("")}
+              </div>
+              <p class="mu">Average rating: ${a ? a.toFixed(1) + " / 5" : "no reviews yet"}</p>
+            `
+            : ""
+          }
+          <button class="btn" onclick="saveProfile()">Save profile</button>
+        </div>
+      `;
+    }
+
+    function saveProfile() {
+      const n = $("#pn").value.trim();
+      if (n.length < 2) return toast("Name must be at least 2 characters.", 1);
+
+      const u = me();
+      u.name = n;
+      u.bio = $("#pb").value.trim();
+      if (u.role === "freelancer") {
+        u.skills = [...document.querySelectorAll(".sk:checked")].map(c => c.value);
+      }
+
+      save();
+      toast("Profile saved.");
+      render();
+    }
+
+    function mine() {
+      const ps = db.projects.filter(p => String(p.clientId) === String(uid));
+      return `<h2>My projects</h2>` + (ps.map(p => {
+        const props = db.proposals.filter(x => String(x.projectId) === String(p.id));
+        const pay = db.payments.find(y => String(y.projectId) === String(p.id));
+        const rv = db.reviews.find(r => String(r.projectId) === String(p.id));
+        let body = "";
+
+        if (p.status === "Open") {
+          body = `<div class="sub"><b>Proposals (${props.length})</b>` + (props.map(x => `
+            <div class="row" style="margin-top: 8px">
+              <span>
+                ${esc(nm(x.freelancerId))} — ${money(x.bid)}
+                ${avg(x.freelancerId) ? ` · ★ ${avg(x.freelancerId).toFixed(1)}` : ""}
+                <br><span class="mu">${esc(x.msg)}</span>
+              </span>
+              <button class="btn alt" onclick="accept(${x.id})">Select</button>
+            </div>
+          `).join("") || `<div class="mu">None yet.</div>`) + `</div>`;
+        } else {
+          body = `
+            <div class="sub">
+              Freelancer: <b>${esc(nm(p.freelancerId))}</b> · Payment: ${pay ? badge(pay.status) + " " + money(pay.amount) : "—"}
+              <div style="margin-top: 8px">
+                ${p.status === "In Progress" ? `<button class="btn" onclick="complete(${p.id})">Mark completed</button>` : ""}
+                ${p.status === "Completed" && pay && pay.status === "Pending" ? `<button class="btn" onclick="pay(${p.id})">Record payment</button>` : ""}
+              </div>
+          `;
+          if (p.status === "Completed" && !rv) {
+            body += `
+              <div class="sub">
+                <label>Rate the freelancer</label>
+                <select id="rt${p.id}">${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${stars(n)}</option>`).join("")}</select>
+                <textarea id="rx${p.id}" rows="2" placeholder="Short review"></textarea>
+                <button class="btn alt" onclick="review(${p.id})">Submit review</button>
+              </div>
+            `;
+          }
+          if (rv) {
+            body += `<div class="sub">Your review: <b>${stars(rv.rating)}</b> “${esc(rv.text)}”</div>`;
+          }
+          body += `</div>`;
+        }
+
+        return `
+          <div class="card">
+            <div class="row"><h3>${esc(p.title)}</h3>${badge(p.status)}</div>
+            <div class="mu">${esc(p.skill)} · Budget ${money(p.budget)}</div>
+            ${body}
+          </div>
+        `;
+      }).join("") || `<p class="mu">No projects yet. Use “Post project”.</p>`);
+    }
+
+    function post() {
+      return `
+        <h2>Post an AI project</h2>
+        <div class="card">
+          <label>Title</label>
+          <input id="t">
+          <label>Requirements</label>
+          <textarea id="d" rows="3"></textarea>
+          <label>Skill needed</label>
+          <select id="s">${db.skills.map(s => `<option>${esc(s)}</option>`).join("")}</select>
+          <label>Budget ($)</label>
+          <input id="b" type="number" min="1">
+          <button class="btn" onclick="addProject()">Post project</button>
+        </div>
+      `;
+    }
+
+    async function addProject() {
+      const t = $("#t").value.trim();
+      const d = $("#d").value.trim();
+      const b = parseFloat($("#b").value);
+
+      if (t.length < 5) return toast("Title needs at least 5 characters.", 1);
+      if (d.length < 15) return toast("Describe the requirements (15+ characters).", 1);
+      if (!(b > 0)) return toast("Enter a valid budget.", 1);
+
+      const r = await postApi({ action: "post_project", clientId: uid, title: t, desc: d, skill: $("#s").value, budget: b });
+      if (r.ok) {
+        toast("Project saved to MySQL.");
+        await loadDb();
+        go("mine");
+        return;
+      }
+      db.projects.push({ id: nid(), clientId: uid, title: t, desc: d, skill: $("#s").value, budget: b, status: "Open", freelancerId: null });
+      save();
+      toast("Project posted.");
+      go("mine");
+    }
+
+    async function accept(id) {
+      const x = db.proposals.find(p => String(p.id) === String(id));
+      const p = x && db.projects.find(p => String(p.id) === String(x.projectId));
+
+      if (!p || p.status !== "Open") return toast("Project is no longer open.", 1);
+
+      const r = await postApi({ action: "accept_proposal", proposalId: id });
+      if (r.ok) {
+        toast("Freelancer assigned in MySQL.");
+        await loadDb();
+        return;
+      }
+      db.proposals.forEach(o => {
+        if (String(o.projectId) === String(p.id)) {
+          o.status = String(o.id) === String(id) ? "Accepted" : "Rejected";
+        }
+      });
+
+      p.status = "In Progress";
+      p.freelancerId = x.freelancerId;
+      db.payments.push({ id: nid(), projectId: p.id, amount: x.bid, status: "Pending" });
+      save();
+      toast("Freelancer assigned.");
+      render();
+    }
+
+    async function complete(id) {
+      const p = db.projects.find(p => String(p.id) === String(id));
+      if (!p || p.status !== "In Progress") return toast("Invalid status change.", 1);
+
+      const r = await postApi({ action: "complete_project", projectId: id });
+      if (r.ok) {
+        toast("Marked completed in MySQL.");
+        await loadDb();
+        return;
+      }
+      p.status = "Completed";
+      save();
+      toast("Marked completed.");
+      render();
+    }
+
+    async function pay(id) {
+      const y = db.payments.find(y => String(y.projectId) === String(id));
+      if (!y || y.status === "Paid") return toast("Nothing to pay.", 1);
+
+      const r = await postApi({ action: "record_payment", projectId: id, amount: y.amount });
+      if (r.ok) {
+        toast("Payment recorded in MySQL.");
+        await loadDb();
+        return;
+      }
+      y.status = "Paid";
+      save();
+      toast("Payment recorded.");
+      render();
+    }
+
+    async function review(id) {
+      const tx = $("#rx" + id).value.trim();
+      if (tx.length < 5) return toast("Write a short review (5+ characters).", 1);
+      if (db.reviews.some(r => String(r.projectId) === String(id))) return toast("Already reviewed.", 1);
+
+      const rating = +$("#rt" + id).value;
+      const r = await postApi({ action: "submit_review", projectId: id, reviewerId: uid, rating, comment: tx });
+      if (r.ok) {
+        toast("Review saved to MySQL.");
+        await loadDb();
+        return;
+      }
+      db.reviews.push({ id: nid(), projectId: id, rating, text: tx });
+      save();
+      toast("Review submitted.");
+      render();
+    }
+
+    function admin() {
+      return `
+        <h2>Users</h2>
+        <div class="card scroll">
+          <table>
+            <tr><th>Name</th><th>Role</th><th>Skills</th><th>Rating</th></tr>
+            ${db.users.map(u => `
+              <tr>
+                <td>${esc(u.name)}</td>
+                <td>${u.role}</td>
+                <td>${esc((u.skills || []).join(", ") || "—")}</td>
+                <td>${avg(u.id) ? avg(u.id).toFixed(1) : "—"}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+        <h2>AI skills &amp; services</h2>
+        <div class="card">
+          <p>${db.skills.map(s => `<span class="tag">${esc(s)}</span>`).join(" ")}</p>
+          <div class="row">
+            <input id="ns" placeholder="New skill, e.g. Speech Recognition" style="flex: 1">
+            <button class="btn" onclick="addSkill()">Add skill</button>
+          </div>
+        </div>
+        <button class="btn alt" onclick="loadDb(1)">Sync from MySQL</button>
+        <button class="btn alt" onclick="resetDemo()">Reset demo data</button>
+      `;
+    }
+
+    async function addSkill() {
+      const s = $("#ns").value.trim();
+      if (s.length < 2) return toast("Enter a skill name.", 1);
+      if (db.skills.some(k => k.toLowerCase() === s.toLowerCase())) return toast("That skill already exists.", 1);
+
+      const r = await postApi({ action: "add_skill", skillName: s });
+      if (r.ok) {
+        toast("Skill saved to MySQL.");
+        await loadDb();
+        return;
+      }
+      db.skills.push(s);
+      save();
+      toast("Skill added.");
+      render();
+    }
+
+    function resetDemo() {
+      if (!confirm("Reset all data to the demo set?")) return;
+      db = seed();
+      save();
+      toast("Demo data restored.");
+      render();
+    }
+
+    function reports() {
+      const P = db.projects;
+      const n = s => P.filter(p => p.status === s).length;
+      const paid = db.payments.filter(y => y.status === "Paid" || y.status === "Completed").reduce((a, y) => a + Number(y.amount), 0);
+      const pend = db.payments.filter(y => y.status === "Pending").reduce((a, y) => a + Number(y.amount), 0);
+      const ar = db.reviews.length ? (db.reviews.reduce((a, r) => a + Number(r.rating), 0) / db.reviews.length).toFixed(1) : "—";
+      const by = db.skills.map(s => [s, P.filter(p => p.skill === s).length]);
+      const mx = Math.max(1, ...by.map(x => x[1]));
+      const top = db.users
+        .filter(u => u.role === "freelancer")
+        .map(u => [u.name, avg(u.id), P.filter(p => String(p.freelancerId) === String(u.id)).length])
+        .sort((a, b) => (b[1] || 0) - (a[1] || 0));
+      const k = (l, v) => `<div class="card kpi"><span class="mu">${l}</span><b>${v}</b></div>`;
+
+      return `
+        <h2>Platform analytics</h2>
+        <div class="grid">
+          ${k("Projects", P.length)}
+          ${k("Open", n("Open"))}
+          ${k("In progress", n("In Progress"))}
+          ${k("Completed", n("Completed"))}
+          ${k("Paid / Completed", money(paid))}
+          ${k("Pending payments", money(pend))}
+          ${k("Avg rating", ar)}
+        </div>
+        <div class="card">
+          <h3>Projects by skill</h3>
+          ${by.map(([s, c]) => `
+            <div class="row" style="flex-wrap: nowrap; margin-top: 8px">
+              <span style="width: 140px">${esc(s)}</span>
+              <div style="flex: 1"><div class="bar" style="width: ${c / mx * 100}%"></div></div>
+              <b>${c}</b>
+            </div>
+          `).join("")}
+        </div>
+        <div class="card scroll">
+          <h3>Freelancer leaderboard</h3>
+          <table>
+            <tr><th>Freelancer</th><th>Avg rating</th><th>Projects</th></tr>
+            ${top.map(t => `
+              <tr>
+                <td>${esc(t[0])}</td>
+                <td>${t[1] ? t[1].toFixed(1) : "—"}</td>
+                <td>${t[2]}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+      `;
+    }
+
+    view = TABS[me().role][0][0];
+    render();
+    loadDb();
+  </script>
+</body>
+</html>
